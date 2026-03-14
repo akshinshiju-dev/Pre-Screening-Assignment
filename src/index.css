@@ -1,0 +1,158 @@
+/* Google Fonts MUST come first — @import must precede all other rules */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300&display=swap');
+
+/* Tailwind v4 — expands into @layer rules, so it must come AFTER @imports */
+@import "tailwindcss";
+
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #020208;
+  color: #e2e8f0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Background mesh orbs (fixed, behind everything) ─────────────────────── */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 700px;
+  height: 700px;
+  top: -200px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.07) 0%, transparent 70%);
+}
+body::after {
+  width: 600px;
+  height: 600px;
+  bottom: -150px;
+  right: -150px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.07) 0%, transparent 70%);
+}
+
+/* Make sure all page content sits above background orbs */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────────── */
+@keyframes spin-smooth {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-smooth {
+  animation: spin-smooth 1s linear infinite;
+}
+
+/* ── Shimmer ──────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #0d0d1a 25%, #141428 50%, #0d0d1a 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+/* ── Heart pop ────────────────────────────────────────────────────────────── */
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.55); }
+  100% { transform: scale(1); }
+}
+.animate-heart-pop {
+  animation: heart-pop 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* ── Badge pulse ──────────────────────────────────────────────────────────── */
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0);  }
+}
+.animate-badge-pulse {
+  animation: badge-pulse 2.2s ease-in-out infinite;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar               { width: 4px; }
+::-webkit-scrollbar-track         { background: #020208; }
+::-webkit-scrollbar-thumb         { background: #1e1e3f; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover   { background: rgba(34,211,238,0.3); }
+
+/* ── Selection ────────────────────────────────────────────────────────────── */
+::selection { background: rgba(34,211,238,0.15); color: #a5f3fc; }
+
+/* ── Glassmorphism card ───────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-fav {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 30px -8px rgba(34, 211, 238, 0.15);
+}
+
+/* ── Gradient text utility ────────────────────────────────────────────────── */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Search glass ─────────────────────────────────────────────────────────── */
+.search-glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.search-glass:focus-within {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(34,211,238,0.35);
+  box-shadow: 0 0 0 1px rgba(34,211,238,0.2), 0 8px 32px rgba(34,211,238,0.08);
+}
+
+/* ── Modal animations ─────────────────────────────────────────────────────── */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: scale(0.94) translateY(16px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes modal-backdrop-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.modal-backdrop-in  { animation: modal-backdrop-in  0.25s ease-out forwards; }
+.modal-panel-in     { animation: modal-panel-in     0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ── Modal glass panel ────────────────────────────────────────────────────── */
+.modal-glass {
+  background: rgba(10, 10, 22, 0.85);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
